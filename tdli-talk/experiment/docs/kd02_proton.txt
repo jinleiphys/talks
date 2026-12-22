@@ -1,0 +1,38 @@
+Global optical potential for protons, A. J. Koning and J. P. Delaroche, Nucl. Phys. A 713, 231 (2003).
+Spherical nuclei, 24 <= A <= 209, 1 keV <= E <= 200 MeV. E is the laboratory energy in MeV, N, Z, A belong to the target.
+
+U(r,E) = - V_V f(r,R_V,a_V) - i W_V f(r,R_V,a_V)
+         + 4 i a_D W_D d/dr f(r,R_D,a_D)
+         + V_SO (hbar/m_pi c)^2 (l.sigma) (1/r) d/dr f(r,R_SO,a_SO) + i W_SO (hbar/m_pi c)^2 (l.sigma) (1/r) d/dr f(r,R_SO,a_SO)
+         + V_C(r)
+f(r,R_i,a_i) = 1 / ( 1 + exp[(r - R_i)/a_i] ),   R_i = r_i A^(1/3),   (hbar/m_pi c)^2 = 2.0 fm^2
+V_C(r): uniformly charged sphere of radius R_C = r_C A^(1/3)
+
+V_V(E)  = v1 [ 1 - v2 (E-Ef) + v3 (E-Ef)^2 - v4 (E-Ef)^3 ] + Vc v1 [ v2 - 2 v3 (E-Ef) + 3 v4 (E-Ef)^2 ]
+W_V(E)  = w1 (E-Ef)^2 / [ (E-Ef)^2 + w2^2 ]
+W_D(E)  = d1 (E-Ef)^2 / [ (E-Ef)^2 + d3^2 ] exp[ -d2 (E-Ef) ]
+V_SO(E) = vso1 exp[ -vso2 (E-Ef) ]
+W_SO(E) = wso1 (E-Ef)^2 / [ (E-Ef)^2 + wso2^2 ]
+
+v1 = 59.30 + 21.0 (N-Z)/A - 0.024 A        MeV
+v2 = 0.007067 + 4.23e-6 A                  MeV^-1
+v3 = 1.729e-5 + 1.136e-8 A                 MeV^-2
+v4 = 7e-9                                  MeV^-3
+w1 = 14.667 + 0.009629 A                   MeV
+w2 = 73.55 + 0.0795 A                      MeV
+d1 = 16.0 + 16.0 (N-Z)/A                   MeV
+d2 = 0.0180 + 0.003802 / ( 1 + exp[(A-156)/8] )   MeV^-1
+d3 = 11.5                                  MeV
+vso1 = 5.922 + 0.0030 A                    MeV
+vso2 = 0.0040                              MeV^-1
+wso1 = -3.1                                MeV
+wso2 = 160                                 MeV
+Ef = -8.4075 + 0.01378 A                   MeV
+Vc = 1.73 / r_C  Z  A^(-1/3)               MeV
+r_V = 1.3039 - 0.4054 A^(-1/3)             fm
+a_V = 0.6778 - 1.487e-4 A                  fm
+r_D = 1.3424 - 0.01585 A^(1/3)             fm
+a_D = 0.5187 + 5.205e-4 A                  fm
+r_SO = 1.1854 - 0.647 A^(-1/3)             fm
+a_SO = 0.59                                fm
+r_C = 1.198 + 0.697 A^(-2/3) + 12.994 A^(-5/3)   fm
