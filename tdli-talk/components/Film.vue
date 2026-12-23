@@ -8,12 +8,12 @@ const canvas = ref<HTMLCanvasElement>(), labels = shallowRef<Label[]>([]), ready
 const sub = computed(() => props.subs[Math.min(props.clicks, props.subs.length - 1)] ?? '')
 const still = new URLSearchParams(location.search).has('still')          // ?still: jump to the final state (screenshots)
 if (still) document.documentElement.classList.add('still')
-// the film plays at night; key L switches to daylight, for a projector that cannot show dark pictures, in every open window; ?light or ?dark sets it
+// the film plays in daylight, because the projector of the room may not show dark pictures; key L switches to night, in every open window; ?light or ?dark sets it
 const query = new URLSearchParams(location.search), paint = (on: boolean) => document.documentElement.classList.toggle('light', on)
-if (query.has('light') || query.has('dark')) localStorage.setItem('film-day', query.has('light') ? '1' : '0')
-paint(localStorage.getItem('film-day') === '1')
-const onKey = (e: KeyboardEvent) => { if (e.key.toLowerCase() !== 'l' || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test((e.target as HTMLElement).tagName)) return; const on = !document.documentElement.classList.contains('light'); localStorage.setItem('film-day', on ? '1' : '0'); paint(on) }
-const onStore = (e: StorageEvent) => { if (e.key === 'film-day') paint(e.newValue === '1') }
+if (query.has('light') || query.has('dark')) localStorage.setItem('film-daylight', query.has('light') ? '1' : '0')
+paint(localStorage.getItem('film-daylight') !== '0')
+const onKey = (e: KeyboardEvent) => { if (e.key.toLowerCase() !== 'l' || e.metaKey || e.ctrlKey || e.altKey || /INPUT|TEXTAREA/.test((e.target as HTMLElement).tagName)) return; const on = !document.documentElement.classList.contains('light'); localStorage.setItem('film-daylight', on ? '1' : '0'); paint(on) }
+const onStore = (e: StorageEvent) => { if (e.key === 'film-daylight') paint(e.newValue === '1') }
 onMounted(() => { window.addEventListener('keydown', onKey); window.addEventListener('storage', onStore) })
 onBeforeUnmount(() => { window.removeEventListener('keydown', onKey); window.removeEventListener('storage', onStore) })
 let film: Awaited<ReturnType<typeof createFilm>> | undefined, raf = 0, dead = false, lost = false, rescue = 0
@@ -64,6 +64,6 @@ onBeforeUnmount(() => { dead = true; cancelAnimationFrame(raf); film?.dispose() 
       <Transition name="sub" mode="out-in"><div v-if="sub" :key="page + '.' + sub" class="sub" v-html="sub" /></Transition>
       <span v-if="page > 1" class="pg">{{ page }}</span>
     </div>
-    <div v-if="failed" class="film-fail">WebGL did not start. Open the PDF instead.</div>
+    <div v-if="failed" class="film-fail">画面没有启动，请打开 PDF。</div>
   </div>
 </template>

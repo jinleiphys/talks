@@ -7,6 +7,6 @@ const run = () => { const t0 = performance.now(); const f = (now: number) => { c
 onMounted(() => { if (p.go) e.value = -14 })
 watch(() => p.go, g => { cancelAnimationFrame(raf); if (!g) e.value = 21; else if (still()) e.value = -14; else run() })
 onBeforeUnmount(() => cancelAnimationFrame(raf))
-const n = computed(() => Math.round(e.value)), what = computed(() => n.value > 19 ? 'a galaxy' : n.value > 7 && n.value < 12 ? 'a star' : n.value === -10 ? 'an atom' : n.value < -13 ? 'a lead nucleus' : '')
+const n = computed(() => Math.round(e.value)), what = computed(() => n.value > 19 ? '一个星系' : n.value > 7 && n.value < 12 ? '一颗恒星' : n.value === -10 ? '一个原子' : n.value < -13 ? '一个铅原子核' : '')
 </script>
 <template><div class="zoom"><b>10<sup>{{ n < 0 ? '−' + -n : n }}</sup> m</b><span>{{ what }}&nbsp;</span></div></template>

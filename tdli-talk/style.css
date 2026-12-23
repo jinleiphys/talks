@@ -1,9 +1,10 @@
 @font-face { font-family: 'Jost'; src: url('/fonts/jost-latin-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
 @font-face { font-family: 'Jost'; src: url('/fonts/jost-latin-wght-italic.woff2') format('woff2'); font-weight: 100 900; font-style: italic; font-display: block; }
+@font-face { font-family: 'Hei'; src: url('/fonts/hei.woff2') format('woff2'); font-weight: 100 900; font-display: block; }
 @font-face { font-family: 'JetBrains Mono'; src: url('/fonts/jetbrains-mono-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: block; }
 
 /* Red marks what is wrong, and nothing else. */
-:root { --ink: #f3f0ea; --mid: #d2cfc9; --dim: #a9a7a2; --hi: #8fd0ff; --edge: rgba(143,208,255,.38); --card: rgb(8,17,36); --good: rgb(16,52,92); --bg: #000; --sh: #000; --plate: rgba(5,5,6,.86); --red: #ff5136; --bar: 92px; --f: 'Jost', 'Futura', 'PingFang SC', sans-serif; --mono: 'JetBrains Mono', Menlo, monospace; }
+:root { --ink: #f3f0ea; --mid: #d2cfc9; --dim: #a9a7a2; --hi: #8fd0ff; --edge: rgba(143,208,255,.38); --card: rgb(8,17,36); --good: rgb(16,52,92); --bg: #000; --sh: #000; --plate: rgba(5,5,6,.86); --red: #ff5136; --bar: 92px; --f: 'Jost', 'Hei', 'PingFang SC', sans-serif; --mono: 'JetBrains Mono', 'Hei', Menlo, monospace; }
 html, body, #app, #page-root, #slide-container, #slide-content, .slidev-page, .slidev-layout { background: var(--bg) !important; }
 .slidev-page, .slidev-layout, .slidev-slides { background: transparent !important; }
 #slide-content { color: var(--ink); font-family: var(--f); }

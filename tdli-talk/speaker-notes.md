@@ -19,12 +19,12 @@
 
 ---
 
-## 2. Forward deployed engineer
+## 2. FDE，前线部署工程师
 
 字幕（数字是第几次点击后出现）：
 
-0. The AI industry has a new job, the forward deployed engineer. It sends you to the user, to make AI work on the real problem.
-1. Nobody sends one to a physics group. But we already know our own field, so each of us can do this job for our own research.
+0. AI 公司有一个新岗位，叫 FDE，前线部署工程师。 公司把人派到用户那里，让 AI 在真实的问题上用起来。
+1. 没有公司会派一个人到物理课题组来。但是自己的行当自己最懂， 所以我们可以给自己的课题当 FDE。
 
 **中心信息：**AI 有用没用，关键在有没有人把它接到真实的工作上。做研究的人可以自己当这个人。
 
@@ -39,12 +39,12 @@
 
 ---
 
-## 3. Papers in 2026
+## 3. 2026 年的文章
 
 字幕（数字是第几次点击后出现）：
 
-0. Our 2026, working with agents: 16 papers published, 2 accepted, 4 under review.
-1. Agents took part in the literature search, the codes, the runs and the proofs. So how do I know the results are right?
+0. 2026 年，我们用 FUSION 做的文章：16 篇已发表，2 篇已接收，4 篇在审。
+1. 查文献、写程序、跑计算、核对校样，都有智能体参与。 那么，我怎么知道结果是对的？
 
 **中心信息：**这不是试着玩，今年组里的文章都是这样做出来的，所以这个问题躲不开。
 
@@ -59,12 +59,12 @@
 
 ---
 
-## 4. Why we calculate
+## 4. 为什么要算
 
 字幕（数字是第几次点击后出现）：
 
-0. Stars shine by nuclear reactions.
-1. Every reaction happens between nuclei, and a nucleus is this small. Some reactions we can measure. The others we have to calculate.
+0. 星星发光，靠的是核反应。
+1. 每个核反应都发生在原子核之间，而原子核只有这么小。 有些反应可以测，测不了的只能算。
 
 **中心信息：**核物理要回答的问题很大，发生的地方很小，能测的只有一部分，所以要算。
 
@@ -79,14 +79,14 @@
 
 ---
 
-## 5. Computational physics, by hand
+## 5. 以前怎么算
 
 字幕（数字是第几次点击后出现）：
 
-0. We have the equation. For a realistic nuclear potential we need a computer to solve it.
-1. A computer only handles numbers, so we cut space into small steps.
-2. Then it solves the equation step by step, from the centre outwards.
-3. It was slow. But whoever typed the numbers knew where each one came from.
+0. 方程大家都会写。换成真实的核势， 就要靠计算机来解。
+1. 计算机只认识数，所以先把空间切成一小格一小格。
+2. 然后从中心开始，一步一步往外解。
+3. 慢。但是输入里的每个数， 填的人都知道是从哪来的。
 
 **中心信息：**传统的计算慢，但是每个数是谁填的、为什么这么填，心里有数。
 
@@ -101,12 +101,12 @@
 
 ---
 
-## 6. One sentence
+## 6. 一句话
 
 字幕（数字是第几次点击后出现）：
 
-0. Now one sentence is enough. An agent is a language model that can write files, run programs and look at the results.
-1. It writes the input, runs the code and hands me the result in a few minutes. This time nobody typed a number.
+0. 现在一句话就够了。智能体是一个语言模型， 它会写文件、跑程序、看结果。
+1. 它写输入，跑程序，几分钟就把结果交给我。 这一次，没有人手填过输入文件。
 
 **中心信息：**现在一句话就能算，中间的每一步人都没有看见。
 
@@ -119,12 +119,12 @@
 
 ---
 
-## 7. Drawing cards
+## 7. 抽卡
 
 字幕（数字是第几次点击后出现）：
 
-0. So I ask again, and again. The same question eight times, to an agent that has the official manual of the code.
-1. The first result of each one, as a reaction cross section. Every calculation finished without an error.
+0. 那就再问一次，再问一次。同一个问题问八遍， 智能体手里有程序的官方手册。
+1. 这是每一次第一个算完的结果，数字是反应截面。 每次计算都正常结束，没有一次报错。
 
 **中心信息：**同一个问题问几次，会得到不同的数，每一个看起来都像答案。
 
@@ -139,13 +139,13 @@
 
 ---
 
-## 8. Which one is right?
+## 8. 哪一个是对的？
 
 字幕（数字是第几次点击后出现）：
 
-0. Two of these results. Both finished, and neither gave a warning. One is wrong. A or B?
-1. Measured in 1974. Look between 25° and 60°.
-2. A is wrong. Its total reaction cross section is also 37% too large, and nothing in the output says so.
+0. 拿出其中两个结果。都正常跑完，都没有警告。 有一个是错的。A 还是 B？
+1. 这是 1974 年的实验数据。请看 25° 到 60°。
+2. A 是错的。它的反应截面也大了 37%， 输出里没有任何提示。
 
 **中心信息：**错的结果看起来和对的一样好，光看是看不出来的。
 
@@ -160,11 +160,11 @@
 
 ---
 
-## 9. One number
+## 9. 一个数
 
 字幕（数字是第几次点击后出现）：
 
-0. One number in the input of A is wrong, and the potential reaches 8.56 fm instead of 7.32. The nucleus has not changed.
+0. A 的输入里填错了一个数，势的半径从 7.32 飞米变成了 8.56 飞米。 原子核并没有变。
 
 **中心信息：**输入文件里错一个数，结果就差 37%，程序一声不吭。
 
@@ -179,13 +179,13 @@
 
 ---
 
-## 10. A result you can check
+## 10. 可以检查的结果
 
 字幕（数字是第几次点击后出现）：
 
-0. FUSION does not make the model smarter. It writes the trap down once, in a text file the agent must read before it uses the code. We call it a skill.
-1. And it makes the agent show its evidence, so that the result can be checked.
-2. FUSION is a plug-in for Claude Code or Codex. For every code it covers, there is a known answer to reproduce.
+0. FUSION 不会让模型变聪明。它把踩过的坑写进一个文本文件， 智能体用程序之前必须先读。这个文件叫“技能”。
+1. 它还要智能体拿出证据， 这样结果就可以检查。
+2. FUSION 是一个插件，装在 Claude Code 或 Codex 里用。 它管的每个程序，都有一个已知答案可以重复。
 
 **中心信息：**FUSION 不让模型变聪明，它让结果变得可以检验。
 
@@ -200,13 +200,13 @@
 
 ---
 
-## 11. A library to look things up
+## 11. 可以查的文献库
 
 字幕（数字是第几次点击后出现）：
 
-0. References have to be checkable too. This is the library in FUSION: every point is one of 63,057 arXiv nuclear-theory papers.
-1. I invented a reference under my own name and asked a web chatbot, with search switched off, to check it.
-2. Our real 2017 paper is in the library, so the agent can look instead of guessing.
+0. 文献也要能检查。这是 FUSION 带的文献库： 63,057 篇 arXiv 核理论论文，一个点是一篇。
+1. 我用自己的名字编了一条假文献， 让一个网页聊天机器人核对，关掉了联网搜索。
+2. 2017 年真的那一篇就在库里， 智能体可以去查，不用猜。
 
 **中心信息：**不让它凭记忆回答，让它去查。
 
@@ -221,12 +221,12 @@
 
 ---
 
-## 12. The same question with FUSION
+## 12. 装上 FUSION，再问一遍
 
 字幕（数字是第几次点击后出现）：
 
-0. Back to the eight cards. Three first results were wrong. With more tries, those agents found the right value too.
-1. The same question with the FRESCO skill of FUSION, eighteen times. The first result was right every time, and 17 of the 18 agents then tested it.
+0. 回到那八张牌。有三张，第一个结果是错的。 多试几次以后，它们也都算到过对的数。
+1. 同一个问题，装上 FUSION 的 FRESCO 技能，问十八遍。 每次第一个结果就是对的，其中 17 次随后又自己做了检查。
 
 **中心信息：**不装 FUSION，对的数混在错的数里。装了以后，第一次就对，后面的计算用来检查它。
 
@@ -241,11 +241,11 @@
 
 ---
 
-## 13. What the checks cannot tell
+## 13. 检查回答不了的问题
 
 字幕（数字是第几次点击后出现）：
 
-0. Back to B. The input is right and a second code agrees. Beyond 60°, B is still above the data, typically by 30%, at worst by a factor of 2.5.
+0. 回到 B。输入是对的，换一个程序算也一致。 但是 60° 以后，B 还是比实验高，一般高 30%，最多到 2.5 倍。
 
 **中心信息：**几乎可以检验。剩下的那一点，是物理，要自己判断。
 
@@ -260,7 +260,7 @@
 
 ---
 
-## 14. Keep the question
+## 14. 问题留给自己
 
 **中心信息：**计算可以交出去，提问和判断留在自己手里。
 
@@ -270,11 +270,11 @@
 
 ---
 
-## 15. Credits
+## 15. 片尾
 
 字幕（数字是第几次点击后出现）：
 
-0. Thank you. Let the agent run the calculation. Keep the question, and the verdict.
+0. 谢谢大家。计算交给智能体，问什么、信不信，留给自己。
 
 提问时停在这一页，片尾字幕自己滚，滚完停住。
 

@@ -185,22 +185,22 @@ export async function createFilm(canvas: HTMLCanvasElement, base: string, onLabe
   const near1 = (x: number) => Math.min(1, Math.max(0, (x - .85) / .15))
   for (const [v, t] of [[0, '1'], [-1, '0.1'], [-2, '0.01']] as [number, string][]) L('y' + t, t, 'tick r', () => pose(0, v, 1).add(V3(1.2, 0, 0)), () => cur.grid * near1(cur.unroll))
   for (const t of [0, 30, 60, 90, 120, 150, 180]) L('x' + t, t + '°', 'tick c', () => pose(t, -2, 1).add(V3(0, -2.1, 0)), () => cur.grid * near1(cur.unroll))
-  L('yt', 'cross section ÷ Rutherford', 'axis l', () => pose(0, .24, 1), () => cur.grid * near1(cur.unroll))
-  L('leg', '<i></i>measured, 1974', 'axis l leg', () => pose(5, -1.42, 1), () => near1(cur.data) * cur.ring)
-  L('xt', 'scattering angle', 'axis c', () => pose(90, -2, 1).add(V3(0, -4.7, 0)), () => cur.grid * near1(cur.unroll))
+  L('yt', '弹性散射截面 ÷ 卢瑟福截面', 'axis l', () => pose(0, .24, 1), () => cur.grid * near1(cur.unroll))
+  L('leg', '<i></i>1974 年的实验', 'axis l leg', () => pose(5, -1.42, 1), () => near1(cur.data) * cur.ring)
+  L('xt', '散射角', 'axis c', () => pose(90, -2, 1).add(V3(0, -4.7, 0)), () => cur.grid * near1(cur.unroll))
   L('A', 'A', 'big ca', () => pose(31, lg(.66) + .15, 1), () => cur.ring * near1(cur.a) * near1(cur.unroll))
   L('B', 'B', 'big cb', () => pose(45, lg(.45) + .15, 1), () => cur.ring * near1(cur.b) * near1(cur.unroll))
   L('A2', 'A', 'big ca', () => pose(184, lg(curves.curves[2].at(-1)!), 1), () => cur.ring * near1(cur.a) * near1(cur.unroll))
   L('B2', 'B', 'big cb', () => pose(184, lg(curves.curves[0].at(-1)!), 1), () => cur.ring * near1(cur.b) * near1(cur.unroll))
   L('d0', '0°', 'end', () => pose(0, 0, 0).add(V3(3.5, 0, 0)), () => cur.ring * (1 - cur.unroll * 4))
   L('d180', '180°', 'end', () => pose(180, -1.6, 0).add(V3(-4, 0, 0)), () => cur.ring * (1 - cur.unroll * 4))
-  L('beam', '←&ensp;beam', 'end', () => V3(-22, 3.5, 0), () => cur.ring * (1 - cur.unroll * 4))
-  L('R0', 'correct: 7.32 fm', 'radius left', () => { const a = (cur.az - 90) * rad, r = u.uRV.value; return V3(Math.sin(a) * r, 1.2, Math.cos(a) * r) }, () => cur.rl * cur.shell * cur.red * Math.max(0, 1 - Math.abs(cur.side) / 3))
+  L('beam', '←&ensp;束流', 'end', () => V3(-22, 3.5, 0), () => cur.ring * (1 - cur.unroll * 4))
+  L('R0', '正确：7.32 fm', 'radius left', () => { const a = (cur.az - 90) * rad, r = u.uRV.value; return V3(Math.sin(a) * r, 1.2, Math.cos(a) * r) }, () => cur.rl * cur.shell * cur.red * Math.max(0, 1 - Math.abs(cur.side) / 3))
   L('R', '', 'radius', () => { const a = (cur.az + 90) * rad, r = u.uRV.value, up = Math.min(1, Math.max(0, cur.side / 8)), h = r * (1 - up); return V3(Math.sin(a) * h, 1.2 + (r + .6) * up, Math.cos(a) * h) }, () => cur.rl * cur.shell)
   for (const t of ['quark gluon plasma', 'shell model', 'fission', 'quark matter', 'nuclear forces', 'parton distribution functions', 'neutron skin thickness']) {
-    const l = sky.labels.find(q => q.t === t); if (l) L('s' + t, t.replace('quark gluon', 'quark-gluon'), 'name', () => skyPos(l.x, l.y, 2012), () => cur.names)
+    const l = sky.labels.find(q => q.t === t); if (l) L('s' + t, ({ 'quark gluon plasma': '夸克胶子等离子体', 'shell model': '壳模型', 'fission': '裂变', 'quark matter': '夸克物质', 'nuclear forces': '核力', 'parton distribution functions': '部分子分布函数', 'neutron skin thickness': '中子皮' } as Record<string, string>)[t], 'name', () => skyPos(l.x, l.y, 2012), () => cur.names)
   }
-  L('hero', '<s><b>96</b>, 064607</s><br>Lei and Moro, <i>Phys. Rev. C</i> <b>95</b>, 044605 (2017)<small>in the library: cited by 25 papers, cites 6</small>', 'hero', () => hero, () => near1(cur.links * 2) * Math.min(1, Math.max(0, (-cur.side - 22) / 6)) * Math.min(1, Math.max(0, (cur.expo - .75) * 5)))
+  L('hero', '<s><b>96</b>, 064607</s><br>Lei 和 Moro，<i>Phys. Rev. C</i> <b>95</b>, 044605 (2017)<small>库里有 25 篇引用它，它引用了 6 篇</small>', 'hero', () => hero, () => near1(cur.links * 2) * Math.min(1, Math.max(0, (-cur.side - 22) / 6)) * Math.min(1, Math.max(0, (cur.expo - .75) * 5)))
 
   const proj = V3(), look = V3()
   function render(time: number, dt: number) {
@@ -240,7 +240,7 @@ export async function createFilm(canvas: HTMLCanvasElement, base: string, onLabe
     for (const l of labels) {
       const o = l.o(); if (o <= .01) continue
       proj.copy(l.p()).project(camera); if (proj.z > 1 || Math.abs(proj.x) > 1.1 || Math.abs(proj.y) > 1.15) continue
-      const html = l.id === 'R' ? `${cur.red > .5 ? 'run A' : 'R'}${cur.red > .5 ? ': ' : ' = '}${u.uRV.value.toFixed(2)} fm` : l.html
+      const html = l.id === 'R' ? `${cur.red > .5 ? 'A 用的' : 'R'}${cur.red > .5 ? '：' : ' = '}${u.uRV.value.toFixed(2)} fm` : l.html
       const cls = l.id === 'R' && cur.red > .5 || l.id[0] === 'A' && cur.wrong > .5 ? l.cls + ' bad' : l.id === 'R' && cur.side > 6 ? l.cls + ' top' : l.cls
       out.push({ id: l.id, html, cls, x: (proj.x * .5 + .5) * 1280, y: (.5 - proj.y * .5) * 536, o: Math.min(1, o) })
     }

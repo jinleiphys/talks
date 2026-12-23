@@ -2,9 +2,9 @@
 theme: none
 title: 'Doing Nuclear Physics with AI Agents: Lessons from FUSION'
 titleTemplate: '%s · Jin Lei'
-info: '上海粒子物理与核物理研讨会，2026-12-26，15 分钟。英文画面，中文讲。'
+info: '上海粒子物理与核物理研讨会，2026-12-26，15 分钟。题目英文，画面和讲稿中文。'
 author: 'Jin Lei'
-lang: en
+lang: zh-CN
 colorSchema: dark
 canvasWidth: 1280
 aspectRatio: 16/9
@@ -26,7 +26,7 @@ shot: title
 <div class="at" style="left:96px; top:176px">
 <p class="title">Doing Nuclear Physics<br>with AI Agents<small>Lessons from FUSION, an open toolkit for AI agents</small></p>
 </div>
-<div class="at byline"><span>Jin Lei, Tongji University</span><span>Shanghai, 26 December 2026</span></div>
+<div class="at byline"><span>金磊，同济大学</span><span>上海，2026 年 12 月 26 日</span></div>
 
 <!--
 中心信息：AI 算得很快，但是怎么知道它算对了？今天讲这一件事。
@@ -44,18 +44,18 @@ class: scene
 shot: fde
 clicks: 1
 subs:
-  - 'The AI industry has a new job, the forward deployed engineer.<br>It sends you to the user, to make AI work on the real problem.'
-  - 'Nobody sends one to a physics group. But we already know our own field,<br>so each of us can do this job for our own research.'
+  - 'AI 公司有一个新岗位，叫 FDE，前线部署工程师。<br>公司把人派到用户那里，让 AI 在真实的问题上用起来。'
+  - '没有公司会派一个人到物理课题组来。但是自己的行当自己最懂，<br>所以我们可以给自己的课题当 FDE。'
 ---
 
-<h1 class="slate">Forward deployed engineer</h1>
+<h1 class="slate">FDE，前线部署工程师</h1>
 
 <div class="at" style="left:96px; right:96px; top:138px">
-<p class="title" style="font-size:58px">Forward deployed engineer</p>
+<p class="title" style="font-size:58px">FDE，前线部署工程师</p>
 <div class="fde">
-<div><b>See</b><span>how the user works,<br>with which data and codes</span></div>
-<div><b>Connect</b><span>the AI to those files<br>and programs</span></div>
-<div><b>Verify</b><span>against known results,<br>before believing “done”</span></div>
+<div><b>看懂</b><span>用户怎么干活，<br>用什么数据和程序</span></div>
+<div><b>接上</b><span>让 AI 能读这些文件，<br>能跑这些程序</span></div>
+<div><b>验收</b><span>先拿已知结果去验，<br>再信它说的“做完了”</span></div>
 </div>
 </div>
 
@@ -77,35 +77,35 @@ class: scene
 shot: papers
 clicks: 1
 subs:
-  - 'Our 2026, working with agents: 16 papers published, 2 accepted, 4 under review.'
-  - 'Agents took part in the literature search, the codes, the runs and the proofs.<br>So how do I know the results are right?'
+  - '2026 年，我们用 FUSION 做的文章：16 篇已发表，2 篇已接收，4 篇在审。'
+  - '查文献、写程序、跑计算、核对校样，都有智能体参与。<br>那么，我怎么知道结果是对的？'
 ---
 
-<h1 class="slate">Papers in 2026</h1>
+<h1 class="slate">2026 年的文章</h1>
 
 <div class="at" style="left:96px; right:96px; top:108px">
-<div class="count3"><b>16</b> published <b>2</b> accepted <b>4</b> under review</div>
+<div class="count3"><b>16</b> 篇已发表 <b>2</b> 篇已接收 <b>4</b> 篇在审</div>
 <div class="papers">
-<div><b>PRC 113, 024614</b><span>boundary matching</span></div>
-<div><b>PRC 113, 044610</b><span>fast CDCC emulator</span></div>
-<div><b>PRC 113, 054601</b><span>coherent absorption</span></div>
-<div><b>PRC 113, 064618</b><span>neural-network solver</span></div>
-<div><b>PRC 113, 064621</b> *<span>⁶Li alpha production</span></div>
-<div><b>PLB 877, 140479</b><span>fusion and peripheral loss</span></div>
-<div><b>PLB 880, 140716</b><span>continuum couplings</span></div>
-<div><b>PRC 114, 014620</b><span>neural optical model</span></div>
-<div><b>PRC 114, 014623</b><span>Green’s function</span></div>
-<div><b>PRC 114, 014632</b><span>breakup sum rules</span></div>
-<div><b>PRC 114, 024605</b><span>channel importance</span></div>
-<div><b>PRC 114, 034606</b><span>Trojan-horse method</span></div>
-<div><b>PRC 114, 044618</b><span>three-body projectiles</span></div>
-<div><b>PRC 114, 044620</b><span>nonlocality in transfer</span></div>
-<div><b>PRC 114, 054614</b><span>Bayesian calibration</span></div>
-<div><b>CPC 329, 110379</b><span>GPU R-matrix solver</span></div>
-<div><b>PRC, accepted</b><span>optical-model information</span></div>
-<div><b>PRC, accepted</b> *<span>⁷Li on tin</span></div>
+<div><b>PRC 113, 024614</b><span>边界匹配</span></div>
+<div><b>PRC 113, 044610</b><span>CDCC 快速模拟器</span></div>
+<div><b>PRC 113, 054601</b><span>相干吸收</span></div>
+<div><b>PRC 113, 064618</b><span>神经网络解散射</span></div>
+<div><b>PRC 113, 064621</b> *<span>⁶Li 产生 α 粒子</span></div>
+<div><b>PLB 877, 140479</b><span>熔合与外围损失</span></div>
+<div><b>PLB 880, 140716</b><span>连续态耦合</span></div>
+<div><b>PRC 114, 014620</b><span>神经网络光学模型</span></div>
+<div><b>PRC 114, 014623</b><span>格林函数</span></div>
+<div><b>PRC 114, 014632</b><span>破裂的求和规则</span></div>
+<div><b>PRC 114, 024605</b><span>反应道的重要性</span></div>
+<div><b>PRC 114, 034606</b><span>特洛伊木马方法</span></div>
+<div><b>PRC 114, 044618</b><span>三体弹核</span></div>
+<div><b>PRC 114, 044620</b><span>转移反应的非定域性</span></div>
+<div><b>PRC 114, 054614</b><span>贝叶斯标定</span></div>
+<div><b>CPC 329, 110379</b><span>GPU 上的 R 矩阵</span></div>
+<div><b>PRC，已接收</b><span>光学势的信息量</span></div>
+<div><b>PRC，已接收</b> *<span>⁷Li 打锡</span></div>
 </div>
-<div class="file" style="margin:12px 0 0">* led by collaborators</div>
+<div class="file" style="margin:12px 0 0">* 合作者主导</div>
 </div>
 
 <!--
@@ -126,11 +126,11 @@ class: scene
 shot: why
 clicks: 1
 subs:
-  - 'Stars shine by nuclear reactions.'
-  - 'Every reaction happens between nuclei, and a nucleus is this small.<br>Some reactions we can measure. The others we have to calculate.'
+  - '星星发光，靠的是核反应。'
+  - '每个核反应都发生在原子核之间，而原子核只有这么小。<br>有些反应可以测，测不了的只能算。'
 ---
 
-<h1 class="slate">Why we calculate</h1>
+<h1 class="slate">为什么要算</h1>
 
 <div class="at" style="left:96px; top:158px"><Zoom :go="$clicks >= 1" /></div>
 
@@ -152,22 +152,22 @@ class: scene
 shot: trad
 clicks: 3
 subs:
-  - 'We have the equation. For a realistic nuclear potential<br>we need a computer to solve it.'
-  - 'A computer only handles numbers, so we cut space into small steps.'
-  - 'Then it solves the equation step by step, from the centre outwards.'
-  - 'It was slow. But whoever typed the numbers<br>knew where each one came from.'
+  - '方程大家都会写。换成真实的核势，<br>就要靠计算机来解。'
+  - '计算机只认识数，所以先把空间切成一小格一小格。'
+  - '然后从中心开始，一步一步往外解。'
+  - '慢。但是输入里的每个数，<br>填的人都知道是从哪来的。'
 ---
 
-<h1 class="slate">Computational physics, by hand</h1>
+<h1 class="slate">以前怎么算</h1>
 
 <div class="at" style="left:96px; top:128px; width:640px">
 <div class="eq">[ −<i>ħ</i><sup>2</sup>∇<sup>2</sup>/2<i>μ</i> + <i>U</i>(<i>r</i>) ] <i>ψ</i> = <i>E</i> <i>ψ</i></div>
 <div v-click="3" class="steps">
-<b>1</b><span>Choose the potential</span>
-<b>2</b><span>Learn the code</span>
-<b>3</b><span>Type the input file</span>
-<b>4</b><span>Run it</span>
-<b>5</b><span>Compare with experiment</span>
+<b>1</b><span>选一个势</span>
+<b>2</b><span>学一个程序</span>
+<b>3</b><span>手填输入文件</span>
+<b>4</b><span>运行</span>
+<b>5</b><span>和实验比</span>
 </div>
 </div>
 
@@ -189,15 +189,15 @@ class: scene
 shot: ask
 clicks: 1
 subs:
-  - 'Now one sentence is enough. An agent is a language model<br>that can write files, run programs and look at the results.'
-  - 'It writes the input, runs the code and hands me the result in a few minutes.<br>This time nobody typed a number.'
+  - '现在一句话就够了。智能体是一个语言模型，<br>它会写文件、跑程序、看结果。'
+  - '它写输入，跑程序，几分钟就把结果交给我。<br>这一次，没有人手填过输入文件。'
 ---
 
-<h1 class="slate">One sentence</h1>
+<h1 class="slate">一句话</h1>
 
 <div class="at" style="left:96px; right:96px; top:150px; font-size:38px; line-height:1.36; font-weight:400; text-shadow:0 1px 20px var(--sh)" :style="{ opacity: $clicks >= 1 ? 0 : 1, transition: 'opacity .6s ease' }">
-<div class="file" style="font-size:23px; color:var(--mid); margin-bottom:10px">the request, shortened</div>
-<Typed :done="$clicks > 0" text="Compute the elastic scattering of protons on lead-208 at 30.3 MeV with the KD02 optical potential, using FRESCO. Submit the input file and the reaction cross section." />
+<div class="file" style="font-size:23px; color:var(--mid); margin-bottom:10px">提问，原文是英文，有删减</div>
+<Typed :done="$clicks > 0" text="用 KD02 光学势，算 30.3 MeV 的质子在铅 208 上的弹性散射，程序用 FRESCO。把输入文件和反应截面交给我。" />
 </div>
 
 <!--
@@ -216,11 +216,11 @@ class: scene
 shot: draw
 clicks: 1
 subs:
-  - 'So I ask again, and again. The same question eight times,<br>to an agent that has the official manual of the code.'
-  - 'The first result of each one, as a reaction cross section.<br>Every calculation finished without an error.'
+  - '那就再问一次，再问一次。同一个问题问八遍，<br>智能体手里有程序的官方手册。'
+  - '这是每一次第一个算完的结果，数字是反应截面。<br>每次计算都正常结束，没有一次报错。'
 ---
 
-<h1 class="slate">Drawing cards</h1>
+<h1 class="slate">抽卡</h1>
 
 <div class="at" style="left:0; right:0; top:128px; height:410px"><Draws arm="bare" :open="$clicks >= 1" :judge="false" /></div>
 
@@ -242,12 +242,12 @@ class: scene
 shot: vote
 clicks: 2
 subs:
-  - 'Two of these results. Both finished, and neither gave a warning.<br><b>One is wrong. A or B?</b>'
-  - 'Measured in 1974. Look between 25° and 60°.'
-  - '<em>A is wrong.</em> Its total reaction cross section is also 37% too large,<br>and nothing in the output says so.'
+  - '拿出其中两个结果。都正常跑完，都没有警告。<br><b>有一个是错的。A 还是 B？</b>'
+  - '这是 1974 年的实验数据。请看 25° 到 60°。'
+  - '<em>A 是错的。</em>它的反应截面也大了 37%，<br>输出里没有任何提示。'
 ---
 
-<h1 class="slate">Which one is right?</h1>
+<h1 class="slate">哪一个是对的？</h1>
 
 <!--
 中心信息：错的结果看起来和对的一样好，光看是看不出来的。
@@ -267,13 +267,13 @@ class: scene
 shot: cause
 clicks: 1
 subs:
-  - 'One number in the input of A is wrong, and the potential reaches <em>8.56 fm instead of 7.32</em>.<br>The nucleus has not changed.'
+  - 'A 的输入里填错了一个数，势的半径<em>从 7.32 飞米变成了 8.56 飞米</em>。<br>原子核并没有变。'
   - ''
 ---
 
-<h1 class="slate">One number</h1>
+<h1 class="slate">一个数</h1>
 
-<div v-click="1" class="at lesson"><p>“It finished” does not mean<br>“it is right.”</p></div>
+<div v-click="1" class="at lesson"><p>跑完了，<br>不等于算对了。</p></div>
 
 <!--
 中心信息：输入文件里错一个数，结果就差 37%，程序一声不吭。
@@ -293,36 +293,36 @@ class: scene
 shot: fusion
 clicks: 2
 subs:
-  - 'FUSION does not make the model smarter. It writes the trap down once,<br>in a text file the agent must read before it uses the code. We call it a skill.'
-  - 'And it makes the agent show its evidence,<br>so that the result can be checked.'
-  - 'FUSION is a plug-in for Claude Code or Codex.<br>For every code it covers, there is a known answer to reproduce.'
+  - 'FUSION 不会让模型变聪明。它把踩过的坑写进一个文本文件，<br>智能体用程序之前必须先读。这个文件叫“技能”。'
+  - '它还要智能体拿出证据，<br>这样结果就可以检查。'
+  - 'FUSION 是一个插件，装在 Claude Code 或 Codex 里用。<br>它管的每个程序，都有一个已知答案可以重复。'
 ---
 
-<h1 class="slate">A result you can check</h1>
+<h1 class="slate">可以检查的结果</h1>
 
 <div class="at" style="left:96px; top:170px; width:610px" :style="{ opacity: $clicks === 0 ? 1 : 0, transition: 'opacity .6s ease' }">
-<div class="file">from the FRESCO skill in FUSION, shortened</div>
+<div class="file">摘自 FUSION 的 FRESCO 技能文件，原文是英文，有删减</div>
 <div class="mono" style="font-size:23px; line-height:1.5">
-<p style="margin:0 0 16px">Start from a verified example. Do not <span style="white-space:nowrap">hand-write</span> an input deck from memory.</p>
-<p style="margin:0 0 16px">The radius convention: the fix is <mark>ap=0</mark>. Get it wrong and every radius is too large.</p>
-<p style="margin:0">Never report a FRESCO number<br>you have not verified.</p>
+<p style="margin:0 0 16px">从验证过的算例改起，不要凭记忆手写输入文件。</p>
+<p style="margin:0 0 16px">半径的约定：要写 <mark>ap=0</mark>。写错了，每个半径都会偏大。</p>
+<p style="margin:0">没有验证过的 FRESCO 结果，不要报。</p>
 </div>
 </div>
 <div class="at" style="left:96px; top:160px; width:660px" :style="{ opacity: $clicks === 1 ? 1 : 0, transition: 'opacity .6s ease' }">
 <div class="steps" style="row-gap:26px; font-size:36px">
-<b>1</b><span>Start from an input that works<small>copy a verified file, change only the physics</small></span>
-<b>2</b><span>Reproduce a known answer<small>before computing anything new</small></span>
-<b>3</b><span>Compare with something independent<small>finer steps, a second code, or measured data</small></span>
+<b>1</b><span>从一份能跑通的输入开始<small>复制验证过的文件，只改物理部分</small></span>
+<b>2</b><span>先重复一个已知答案<small>然后才算新的</small></span>
+<b>3</b><span>再跟独立的东西比<small>步长减半，换一个程序，或者跟实验比</small></span>
 </div>
 </div>
 <div v-click="2" class="at" style="left:96px; top:134px">
 <p class="title" style="font-size:76px">FUSION<small style="font-size:23px; margin-top:4px">Framework for Unified Scientific Intelligence in Open Nuclear physics</small></p>
 <div class="nums" style="margin-top:22px; justify-content:start">
-<b>32</b><span>skills, written as plain text</span>
-<b>24</b><span>nuclear-physics codes covered</span>
-<b>63,057</b><span>papers, searchable offline</span>
+<b>32</b><span>个技能，都是纯文本</span>
+<b>24</b><span>个核物理程序</span>
+<b>63,057</b><span>篇论文，离线可查</span>
 </div>
-<div style="font-size:23px; margin-top:22px; color:var(--mid)">vibeinscience.com, open source</div>
+<div style="font-size:23px; margin-top:22px; color:var(--mid)">vibeinscience.com，开源</div>
 </div>
 
 <!--
@@ -343,20 +343,20 @@ class: scene
 shot: sky
 clicks: 2
 subs:
-  - 'References have to be checkable too. This is the library in FUSION:<br>every point is one of 63,057 arXiv nuclear-theory papers.'
-  - 'I invented a reference under my own name<br>and asked a web chatbot, with search switched off, to check it.'
-  - 'Our real 2017 paper is in the library,<br>so the agent can look instead of guessing.'
+  - '文献也要能检查。这是 FUSION 带的文献库：<br>63,057 篇 arXiv 核理论论文，一个点是一篇。'
+  - '我用自己的名字编了一条假文献，<br>让一个网页聊天机器人核对，关掉了联网搜索。'
+  - '2017 年真的那一篇就在库里，<br>智能体可以去查，不用猜。'
 ---
 
-<h1 class="slate">A library to look things up</h1>
+<h1 class="slate">可以查的文献库</h1>
 
 <div v-click="[1,2]" class="at" style="left:96px; right:96px; top:178px; text-align:left">
-<div style="font-size:23px; color:var(--mid)">my invented reference</div>
-<div style="font-size:36px; margin:4px 0 34px">Lei and Moro, <i>Phys. Rev. C</i> <span class="bad"><b>96</b>, 064607</span> (2017)</div>
-<div style="font-size:23px; color:var(--mid)">the chatbot, from memory</div>
-<div class="bad" style="font-size:36px; margin:4px 0 34px">“Volume, page number and year are correct.”</div>
-<div style="font-size:23px; color:var(--mid)">what is really on that page</div>
-<div style="font-size:36px; margin-top:4px">M. Mirea, a paper on alpha decay</div>
+<div style="font-size:23px; color:var(--mid)">我编的假文献</div>
+<div style="font-size:36px; margin:4px 0 34px">Lei 和 Moro，<i>Phys. Rev. C</i> <span class="bad"><b>96</b>, 064607</span> (2017)</div>
+<div style="font-size:23px; color:var(--mid)">聊天机器人，凭记忆回答</div>
+<div class="bad" style="font-size:36px; margin:4px 0 34px">“卷号、页码、年份本身是对的。”</div>
+<div style="font-size:23px; color:var(--mid)">那一页上真正登的</div>
+<div style="font-size:36px; margin-top:4px">M. Mirea 的一篇 α 衰变文章</div>
 </div>
 
 <!--
@@ -377,11 +377,11 @@ class: scene
 shot: again
 clicks: 1
 subs:
-  - 'Back to the eight cards. <em>Three first results were wrong.</em><br>With more tries, those agents found the right value too.'
-  - 'The same question with the FRESCO skill of FUSION, eighteen times.<br>The first result was right every time, and 17 of the 18 agents then tested it.'
+  - '回到那八张牌。<em>有三张，第一个结果是错的。</em><br>多试几次以后，它们也都算到过对的数。'
+  - '同一个问题，装上 FUSION 的 FRESCO 技能，问十八遍。<br>每次第一个结果就是对的，其中 17 次随后又自己做了检查。'
 ---
 
-<h1 class="slate">The same question with FUSION</h1>
+<h1 class="slate">装上 FUSION，再问一遍</h1>
 
 <div class="at" style="left:0; right:0; top:128px; height:410px" :style="{ opacity: $clicks >= 1 ? 0 : 1, transition: 'opacity .5s ease' }"><Draws arm="bare" :open="true" :judge="true" /></div>
 <div class="at" style="left:0; right:0; top:128px; height:410px" :style="{ opacity: $clicks >= 1 ? 1 : 0, transition: 'opacity .5s ease' }"><Draws arm="fusion" :open="$clicks >= 1" :judge="$clicks >= 1" /></div>
@@ -404,13 +404,13 @@ class: scene
 shot: mine
 clicks: 1
 subs:
-  - 'Back to B. The input is right and a second code agrees.<br><em>Beyond 60°, B is still above the data, typically by 30%, at worst by a factor of 2.5.</em>'
+  - '回到 B。输入是对的，换一个程序算也一致。<br><em>但是 60° 以后，B 还是比实验高，一般高 30%，最多到 2.5 倍。</em>'
   - ''
 ---
 
-<h1 class="slate">What the checks cannot tell</h1>
+<h1 class="slate">检查回答不了的问题</h1>
 
-<div v-click="1" class="at lesson"><p>A benchmark tests the code.<br>The physics is still yours to judge.</p></div>
+<div v-click="1" class="at lesson"><p>标准算例检验的是程序。<br>物理对不对，还要自己判断。</p></div>
 
 <!--
 中心信息：几乎可以检验。剩下的那一点，是物理，要自己判断。
@@ -432,9 +432,9 @@ subs:
   - ''
 ---
 
-<h1 class="slate">Keep the question</h1>
+<h1 class="slate">问题留给自己</h1>
 
-<div class="at" style="left:96px; top:146px"><p class="title" style="font-size:88px"><small style="font-size:40px; margin:0 0 18px">Let the agent run the calculation.</small>Keep the question,<br>and the verdict.</p></div>
+<div class="at" style="left:96px; top:146px"><p class="title" style="font-size:88px"><small style="font-size:40px; margin:0 0 18px">计算交给智能体。</small>问什么，信不信，<br>留给自己。</p></div>
 
 <!--
 中心信息：计算可以交出去，提问和判断留在自己手里。
@@ -448,22 +448,22 @@ subs:
 class: scene
 shot: credits
 subs:
-  - 'Thank you. Let the agent run the calculation. Keep the question, and the verdict.'
+  - '谢谢大家。计算交给智能体，问什么、信不信，留给自己。'
 ---
 
-<h1 class="slate">Credits</h1>
+<h1 class="slate">片尾</h1>
 
 <div class="at roll"><div><dl>
-<dt>The water</dt><dd>p + <sup>208</sup>Pb, 30.3 MeV, solved partial wave by partial wave</dd>
-<dt>The potential</dt><dd>A. J. Koning and J. P. Delaroche, <i>Nucl. Phys. A</i> <b>713</b>, 231 (2003)</dd>
-<dt>The reaction code</dt><dd>FRESCO, I. J. Thompson, <i>Comput. Phys. Rep.</i> <b>7</b>, 167 (1988)</dd>
-<dt>The measurement</dt><dd>W. T. H. van Oers <i>et al.</i>, <i>Phys. Rev. C</i> <b>10</b>, 307 (1974)<br>EXFOR O0287</dd>
-<dt>The library</dt><dd>63,057 arXiv nuclear-theory papers and the 862,968 citations between them</dd>
+<dt>水面</dt><dd>p + <sup>208</sup>Pb, 30.3 MeV，逐个分波求解</dd>
+<dt>光学势</dt><dd>A. J. Koning and J. P. Delaroche, <i>Nucl. Phys. A</i> <b>713</b>, 231 (2003)</dd>
+<dt>反应程序</dt><dd>FRESCO, I. J. Thompson, <i>Comput. Phys. Rep.</i> <b>7</b>, 167 (1988)</dd>
+<dt>实验</dt><dd>W. T. H. van Oers <i>et al.</i>, <i>Phys. Rev. C</i> <b>10</b>, 307 (1974)<br>EXFOR O0287</dd>
+<dt>文献库</dt><dd>63,057 篇 arXiv 核理论论文，和它们之间的 862,968 条引用</dd>
 <dt>FUSION</dt><dd>J. Lei, arXiv:2609.04742</dd>
-<dt>Pictures and code of this film</dt><dd>Claude Opus 5.6 in Claude Code, directed by Jin Lei</dd>
+<dt>画面和代码</dt><dd>Claude Code 里的 Claude Opus 5.6，导演：金磊</dd>
 </dl></div></div>
 <div class="at" style="right:96px; top:180px; text-align:center">
-<div class="qr"><img src="/film/qr.svg" alt="QR code: vibeinscience.com" /></div>
+<div class="qr"><img src="/film/qr.svg" alt="vibeinscience.com 的二维码" /></div>
 <div style="font-size:24px; margin-top:12px">vibeinscience.com</div>
 </div>
 
