@@ -1,6 +1,3 @@
 node_modules
-qa/*/
-__pycache__
+dist
 backup.pdf
-experiment/runs/
-experiment/log_*.txt

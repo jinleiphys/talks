@@ -1,0 +1,6 @@
+node_modules
+qa/*/
+__pycache__
+backup.pdf
+experiment/runs/
+experiment/log_*.txt
