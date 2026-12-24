@@ -688,8 +688,9 @@ const PANT = { l:'#55606e', m:'#3d4652', d:'#262c34' }, WHITE = { l:'#fdfcf8', m
 const STEEL = { l:'#b9c0c6', m:'#8f979e', d:'#5d646a' }, DARKC = { l:'#4a4945', m:'#2e2d2b', d:'#1d1c1b' };
 const SANS = 'Inter, PingFang SC, sans-serif';
 const f2 = v => v.toFixed(1);
+const LS = +(new URLSearchParams(location.search).get('ls') || 1);
 function pill(p3, dx, dy, text, on = false){
-  const k = INK_K, [X, Y] = P(...p3), fs = 11*k, h = fs*1.8;
+  const k = INK_K, [X, Y] = P(...p3), fs = 11*k*LS, h = fs*1.8;
   const w = [...text].reduce((a, ch) => a + (/[　-鿿＀-￯①-⑳]/.test(ch) ? 1 : .6), 0)*fs + fs*1.3;
   const cx = X + dx*k, cy = Y + dy*k;
   return `<g><path d="M${f2(X)} ${f2(Y)}L${f2(cx)} ${f2(cy)}" stroke="${INK}" stroke-width="1"/><circle cx="${f2(X)}" cy="${f2(Y)}" r="${f2(1.4*k)}" fill="${INK}"/>`
@@ -824,7 +825,7 @@ function cloudAt(p3, label){
   const k = INK_K, [X, Y] = P(...p3), C = [[-26, 4, 14], [-8, -7, 18], [12, -3, 16], [30, 5, 13], [-40, 10, 10], [44, 11, 9], [2, 10, 13]];
   let s = C.map(([dx, dy, r]) => `<circle cx="${f2(X + dx*k)}" cy="${f2(Y + dy*k)}" r="${f2(r*k)}" fill="#fcfbf7" stroke="${INK}" stroke-width="2.4"/>`).join('');
   s += C.map(([dx, dy, r]) => `<circle cx="${f2(X + dx*k)}" cy="${f2(Y + dy*k)}" r="${f2(r*k - 1.2)}" fill="#fcfbf7"/>`).join('');
-  return s + `<text x="${f2(X)}" y="${f2(Y + 7*k)}" font-size="${f2(10*k)}" text-anchor="middle" font-family="${SANS}" font-weight="700" fill="${INK}">${label}</text>`;
+  return s + `<text x="${f2(X)}" y="${f2(Y + 7*k)}" font-size="${f2(10*k*(LS > 1 ? 1.5 : 1))}" text-anchor="middle" font-family="${SANS}" font-weight="700" fill="${INK}">${label}</text>`;
 }
 const CLOUD = [100, -34, 72];
 
@@ -859,17 +860,17 @@ function scene(st){
   const trail = Array.from({ length: n }, (_, i) => flyAt(pu*i/(n - 1)));
   if (u < .8) s += `<g opacity="${(u < .7 ? 1 : (.8 - u)/.1).toFixed(2)}">${dashed(trail)}</g>`;
   const pp = flyAt(pu), pd2 = sub(flyAt(Math.min(.999, pu + .01)), pp), pop = u < .72 ? 1 : clamp01((.8 - u)/.08);
-  if (pop > 0) s += plane(pp, pd2, pop) + (u < .7 ? pill(pp, 26, -22, '派到现场') : '');
+  if (pop > 0) s += plane(pp, pd2, pop) + (u < .7 ? pill(pp, LS > 1 ? 30 : 26, LS > 1 ? -46 : -22, '派到现场') : '');
   // once landed: the model connects, the labels come up
-  s += cloudAt(CLOUD, 'AI 模型（云端）');
-  s += pill(SPIRE, -62, 6, '从上海出发');
+  s += cloudAt(CLOUD, LS > 1 ? 'AI 模型' : 'AI 模型（云端）');
+  s += pill(SPIRE, LS > 1 ? -92 : -62, 6, '从上海出发');
   if (landed){
     s += dashed([[ENG[0] + 9.8, ENG[1] - 2, SHT + 37], [CLOUD[0] - 4, CLOUD[1] + 4, CLOUD[2] - 10]]);
-    s += pill([ENG[0], ENG[1] + 1, SHT + 47], -26, -26, 'FDE');
-    s += pill([ENG[0] + 6.8, ENG[1] - 5, SHT + 31], 92, 14, '② 接上：AI 读图纸、算结构', true);
+    s += pill([ENG[0], ENG[1] + 1, SHT + 47], LS > 1 ? 14 : -26, LS > 1 ? -34 : -26, 'FDE');
+    s += pill([ENG[0] + 6.8, ENG[1] - 5, SHT + 31], 92, 14, LS > 1 ? '② 接上' : '② 接上：AI 读图纸、算结构', true);
   }
-  s += pill([USR[0] + 1, USR[1] - 2, SHT + 30], 70, 72, '① 看懂：用户怎么干活', true);
-  s += pill([30, 72, SHT + 9], -26, 30, '③ 验收：对照已知结果', true);
+  s += pill([USR[0] + 1, USR[1] - 2, SHT + 30], LS > 1 ? 40 : 70, LS > 1 ? 78 : 72, LS > 1 ? '① 看懂' : '① 看懂：用户怎么干活', true);
+  s += pill([30, 72, SHT + 9], LS > 1 ? -84 : -26, LS > 1 ? 34 : 30, LS > 1 ? '③ 验收' : '③ 验收：对照已知结果', true);
   return s;
 }
 const q0 = new URLSearchParams(location.search);
@@ -884,7 +885,8 @@ const ui = mountFigure({
     if (q.get('still') === '1') document.documentElement.classList.add('still');
   },
 });
-if (!STILL) ui.animate(dt => { if (!document.hidden) ui.st.u = (ui.st.u + dt/LOOP) % 1; return true; });
+let rest = 0;   // on the slide the finished scene stays for 25 s before the plane takes off again
+if (!STILL) ui.animate(dt => { if (!document.hidden) if (ui.st.u < .9) rest = 0; else if ((rest += dt) < (LS > 1 ? 25 : 0)) return true; ui.st.u = (ui.st.u + dt/LOOP) % 1; return true; });
 if (window.parent !== window){ document.documentElement.classList.add('embed');
   addEventListener('pointerup', () => setTimeout(() => { try { document.activeElement && document.activeElement.blur(); window.parent.focus(); } catch (e) {} }, 0), true); }
 </script><style>@media (max-width:560px),(pointer:coarse){#art{filter:none!important}.ctl:has(#wb){display:none!important}}</style><style>@media (max-width:560px){html body .kpad{width:100%;box-sizing:border-box;justify-content:space-between;gap:10px;margin:10px 0 0;padding:0;border:0;background:none;box-shadow:none}
@@ -986,3 +988,11 @@ html body .kpad .go small{display:none}html body .kpad .go.down{transform:transl
   lg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sel = sel === +b.dataset.n ? 0 : +b.dataset.n; mark(); });
   new MutationObserver(() => { renum(); if (!q) q = requestAnimationFrame(upd); }).observe(fig, { childList: true, subtree: true }); renum();
   addEventListener("resize", () => { if (!q) q = requestAnimationFrame(upd); }); upd(); })();</script></body></html>
+<script>
+// talkCrop: ?crop=x,y,w,h (fractions of the frame) fills the slide with the drawing instead of its margins
+(() => { const c = new URLSearchParams(location.search).get('crop'); if (!c) return;
+  const [x, y, w, h] = c.split(',').map(Number), s = document.getElementById('fig'), b = s.viewBox.baseVal, W = b.width, H = b.height;
+  s.setAttribute('viewBox', [x*W, y*H, w*W, h*H].join(' '));
+  const st = document.createElement('style'); st.textContent = '#fig{max-width:none!important;width:100%!important;height:100vh!important;max-height:none!important;margin:0!important;overflow:hidden!important} html.embed body{padding:0!important} .stats,.zchip{display:none!important} .stage,.zwrap{max-width:none!important}';
+  document.head.appendChild(st); })();
+</script>

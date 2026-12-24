@@ -10,7 +10,7 @@ const base = import.meta.env.BASE_URL
 <template>
 <div class="fde-scene" :style="{ height: height + 'px' }">
 <img v-if="isPrintMode" :src="`${base}${name}_0.png`" class="fde-still" alt="示意图" />
-<iframe v-else :src="`${base}${name}.html?embed=1`" title="示意图"></iframe>
+<iframe v-else :src="`${base}${name}.html?embed=1&ls=1.5&crop=.1,0,.7,.76`" title="示意图"></iframe>
 </div>
 </template>
 <style scoped>

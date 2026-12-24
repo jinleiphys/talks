@@ -797,13 +797,13 @@ function printer(){
 // the model, drawn in screen space above the desk
 const CLOUD = [8, 104, 70];
 function cloud(st){
-  const k = INK_K, [X0, Y0] = P(...CLOUD), X = X0 - 34*k, Y = Y0 - 30*k, C = [[-26, 4, 14], [-8, -7, 18], [12, -3, 16], [30, 5, 13], [-40, 10, 10], [44, 11, 9], [2, 10, 13]];
-  const to = st.mode === 'web' ? [PX1, (MON.chat.y0 + MON.chat.y1)/2, PZ1] : [PX1, (MON.term.y0 + MON.term.y1)/2, PZ1];
+  const k = INK_K, [X0, Y0] = P(...CLOUD), X = X0 + (SOLO ? 30 : -34)*k, Y = Y0 + (SOLO ? 34 : -30)*k, C = [[-26, 4, 14], [-8, -7, 18], [12, -3, 16], [30, 5, 13], [-40, 10, 10], [44, 11, 9], [2, 10, 13]];
+  const to = st.mode === 'web' ? [PX1, (MON.chat.y0 + MON.chat.y1)/2, PZ1] : SOLO ? [PX1, MON.term.y1, (PZ0 + PZ1)/2] : [PX1, (MON.term.y0 + MON.term.y1)/2, PZ1];
   const [tx, ty] = P(...to);
   let s = `<path d="M${f2(X)} ${f2(Y + 14*k)}L${f2(tx)} ${f2(ty)}" stroke="${KB}" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>`;
   s += C.map(([dx, dy, r]) => `<circle cx="${f2(X + dx*k)}" cy="${f2(Y + dy*k)}" r="${f2(r*k)}" fill="#fcfbf7" stroke="${INK}" stroke-width="2.4"/>`).join('');
   s += C.map(([dx, dy, r]) => `<circle cx="${f2(X + dx*k)}" cy="${f2(Y + dy*k)}" r="${f2(r*k - 1.2)}" fill="#fcfbf7"/>`).join('');
-  s += `<text x="${f2(X)}" y="${f2(Y + 7*k)}" font-size="${f2(9*k)}" text-anchor="middle" font-family="${SANS}" font-weight="600" fill="${INK}">AI 模型（云端）</text>`;
+  s += `<text x="${f2(X)}" y="${f2(Y + 7*k)}" font-size="${f2((SOLO ? 15 : 9)*k)}" text-anchor="middle" font-family="${SANS}" font-weight="600" fill="${INK}">${SOLO ? 'AI 模型' : 'AI 模型（云端）'}</text>`;
   return s;
 }
 function card(st){
@@ -825,7 +825,7 @@ function card(st){
 // cables on the desk: both screens and the printer hang on the computer
 function cables(){
   const c = pts => `<path d="${pd(pts.map(([x, y]) => [x, y, DH + .15]), false)}" fill="none" stroke="#3d3d3a" stroke-width="1.6" stroke-linejoin="round"/>`;
-  return c([[T.x0, 58], [22, 58], [22, 31], [14, 31]]) + c([[T.x0, 70], [22, 70], [22, 91], [14, 91]]) + c([[T.x0 + 4, T.y0], [T.x0 + 4, 40], [39, 40], [39, PR.y1]]);
+  return c([[T.x0, 58], [22, 58], [22, 31], [14, 31]]) + (SOLO ? '' : c([[T.x0, 70], [22, 70], [22, 91], [14, 91]])) + c([[T.x0 + 4, T.y0], [T.x0 + 4, 40], [39, 40], [39, PR.y1]]);
 }
 
 /* ---------- the slip you carry, and the agent's reach ---------- */
@@ -851,8 +851,9 @@ function reach(st){
 const f2 = v => v.toFixed(1);
 
 /* ---------- labels: pills that fit Chinese text ---------- */
+const LS = +(new URLSearchParams(location.search).get('ls') || 1), SOLO = LS > 1;   // SOLO: the agent slide without the web-chat monitor
 function pill(p3, dx, dy, text, on = false){
-  const k = INK_K, [X, Y] = P(...p3), fs = 9.5*k, h = fs*1.85;
+  const k = INK_K, [X, Y] = P(...p3), fs = 9.5*k*LS, h = fs*1.85;
   const w = [...text].reduce((a, ch) => a + (/[　-鿿＀-￯]/.test(ch) ? 1 : .6), 0)*fs + fs*1.4;
   const cx = X + dx*k, cy = Y + dy*k;
   return `<g><path d="M${f2(X)} ${f2(Y)}L${f2(cx)} ${f2(cy)}" stroke="${INK}" stroke-width="1"/><circle cx="${f2(X)}" cy="${f2(Y)}" r="${f2(1.4*k)}" fill="${INK}"/>`
@@ -915,7 +916,7 @@ function scene(st){
   const [sx, sy] = yawTurn(SH), sk = SHADOW_LEN/SHADOW_K;
   const shade = pts => fill(sp(hull(pts.map(([x, y, z]) => P(x + (z - DH)*sx*sk, y + (z - DH)*sy*sk, DH)))), '#cdbd9c');
   let sh = '';
-  for (const m of [MON.chat, MON.term]) sh += shade([[PX0, m.y0, PZ0], [PX1, m.y0, PZ0], [PX0, m.y1, PZ0], [PX1, m.y1, PZ0], [PX0, m.y0, PZ1], [PX1, m.y0, PZ1], [PX0, m.y1, PZ1], [PX1, m.y1, PZ1], [7, (m.y0+m.y1)/2, DH], [10, (m.y0+m.y1)/2, PZ0]]);
+  for (const m of SOLO ? [MON.term] : [MON.chat, MON.term]) sh += shade([[PX0, m.y0, PZ0], [PX1, m.y0, PZ0], [PX0, m.y1, PZ0], [PX1, m.y1, PZ0], [PX0, m.y0, PZ1], [PX1, m.y0, PZ1], [PX0, m.y1, PZ1], [PX1, m.y1, PZ1], [7, (m.y0+m.y1)/2, DH], [10, (m.y0+m.y1)/2, PZ0]]);
   const cube = (b, z1) => [b.x0, b.x1].flatMap(x => [b.y0, b.y1].flatMap(y => [[x, y, DH], [x, y, z1]]));
   sh += shade(cube(T, T.z1)) + shade(cube(PR, PR.z1));
   s += cables();
@@ -924,7 +925,7 @@ function scene(st){
     { box: [[T.x0, T.y0, DH], [T.x1, T.y1, T.z1]], svg: host(st) },
     { box: [[PR.x0, PR.y0, DH], [PR.x1, PR.y1, PR.z1 + 6]], svg: printer() },
     card(st),
-    { box: [[2, MON.chat.y0, DH], [19, MON.chat.y1, PZ1]], svg: monitor(MON.chat, chatScreen(st)) },
+    ...(SOLO ? [] : [{ box: [[2, MON.chat.y0, DH], [19, MON.chat.y1, PZ1]], svg: monitor(MON.chat, chatScreen(st)) }]),
     { box: [[2, MON.term.y0, DH], [19, MON.term.y1, PZ1]], svg: monitor(MON.term, termScreen(st)) },
   ];
   s += byDepth(items);
@@ -935,14 +936,14 @@ function scene(st){
   const sl = slip(st); if (sl) s += sl.svg;
   // names of the things on the desk
   if (facing([1,0,0])){
-    s += pill([PX1, MON.chat.y1 - 6, PZ1], -6, -14, '网页聊天');
+    if (!SOLO) s += pill([PX1, MON.chat.y1 - 6, PZ1], -6, -14, '网页聊天');
     s += pill([PX1, MON.term.y0 + 6, PZ1], 6, -14, '终端');
   }
   if (facing([1,0,0])) s += pill([T.x1, T.y0 + 3, DH + 3], 8, 16, '主机') + pill([PR.x0 + 4, PR.y0 + 2, PR.z1], 18, -14, '打印机');
-  if (CARD(st) >= 1) s += pill([PR.x1 + 12, 10, DH + .4], 14, 12, 'xs.png');
+  if (CARD(st) >= 1) s += pill([PR.x1 + 12, 10, DH + .4], SOLO ? 26 : 14, SOLO ? 34 : 12, 'xs.png');
   if (st.over) s += st.mode === 'web'
     ? pill([PX1, (MON.chat.y0 + MON.chat.y1)/2, PZ0 + 2], 0, 26, 'AI 只看得到你贴进来的', true)
-    : pill([WX, WIN.ya - 2, WIN.za], -8, 40, 'agent 看得到主机上的整个项目', true);
+    : pill([WX, WIN.ya - 2, WIN.za], -8, 40, 'agent 看得到主机上的整个项目', !SOLO);
   return s;
 }
 
@@ -1093,3 +1094,11 @@ html body .kpad .go small{display:none}html body .kpad .go.down{transform:transl
   lg.addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; sel = sel === +b.dataset.n ? 0 : +b.dataset.n; mark(); });
   new MutationObserver(() => { renum(); if (!q) q = requestAnimationFrame(upd); }).observe(fig, { childList: true, subtree: true }); renum();
   addEventListener("resize", () => { if (!q) q = requestAnimationFrame(upd); }); upd(); })();</script></body></html>
+<script>
+// talkCrop: ?crop=x,y,w,h (fractions of the frame) fills the slide with the drawing instead of its margins
+(() => { const c = new URLSearchParams(location.search).get('crop'); if (!c) return;
+  const [x, y, w, h] = c.split(',').map(Number), s = document.getElementById('fig'), b = s.viewBox.baseVal, W = b.width, H = b.height;
+  s.setAttribute('viewBox', [x*W, y*H, w*W, h*H].join(' '));
+  const st = document.createElement('style'); st.textContent = '#fig{max-width:none!important;width:100%!important;height:100vh!important;max-height:none!important;margin:0!important;overflow:hidden!important} html.embed body{padding:0!important} .stats,.zchip{display:none!important} .stage,.zwrap{max-width:none!important}';
+  document.head.appendChild(st); })();
+</script>

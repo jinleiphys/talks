@@ -1,5 +1,5 @@
 <template>
-  <footer v-if="$page > 1" class="slide-page-number">{{ $page }} / {{ $nav.total }}</footer>
+  <footer v-if="$page > 1 && $page < $nav.total" class="slide-page-number">{{ $page }} / {{ $nav.total }}</footer>
 </template>
 
 <style scoped>
